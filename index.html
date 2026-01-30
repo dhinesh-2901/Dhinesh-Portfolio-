@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dhineshkumar S | Portfolio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* ===============================================
+       CSS VARIABLES & ROOT STYLES
+       =============================================== */
+    :root {
+      --primary-color: #3aa0ff;
+      --secondary-color: #ff6b6b;
+      --bg-color: #1d1e22;
+      --card-bg: #2a2a2f;
+      --text-color: #ffffff;
+      --text-muted: #b0b0b0;
+      --hover-color: #2a86d1;
+      --font-family: 'Poppins', sans-serif;
+      --transition: all 0.3s ease;
+    }
+
+    /* ===============================================
+       RESET & BASE STYLES
+       =============================================== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-family);
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ===============================================
+       LAYOUT COMPONENTS
+       =============================================== */
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 4rem 0;
+    }
+
+    section {
+      padding: 5rem 0;
+    }
+
+    /* ===============================================
+       TYPOGRAPHY
+       =============================================== */
+    h1, h2, h3, h4 {
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+
+    h1 {
+      font-size: 3.5rem;
+    }
+
+    h2 {
+      font-size: 2.5rem;
+      text-align: center;
+      margin-bottom: 3rem;
+      position: relative;
+    }
+
+    h2::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background: var(--primary-color);
+      border-radius: 2px;
+    }
+
+    h3 {
+      font-size: 1.8rem;
+      color: var(--primary-color);
+    }
+
+    p {
+      margin-bottom: 1rem;
+    }
+
+    .highlight {
+      color: var(--primary-color);
+      font-weight: 700;
+    }
+
+    /* ===============================================
+       BUTTONS & INTERACTIVE ELEMENTS
+       =============================================== */
+    .btn {
+      display: inline-block;
+      margin-top: 1.5rem;
+      padding: 0.75rem 2rem;
+      background-color: var(--primary-color);
+      color: #000;
+      border-radius: 30px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: var(--transition);
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background-color: var(--hover-color);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    /* ===============================================
+       HEADER & NAVIGATION
+       =============================================== */
+    header {
+      background-color: var(--bg-color);
+      padding: 1rem 2rem;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: var(--primary-color);
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+
+    .nav-links li a {
+      color: var(--text-color);
+      text-decoration: none;
+      font-weight: 500;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .nav-links li a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--primary-color);
+      transition: var(--transition);
+    }
+
+    .nav-links li a:hover {
+      color: var(--primary-color);
+    }
+
+    .nav-links li a:hover::after {
+      width: 100%;
+    }
+
+    .navbar-toggle {
+      display: none;
+      font-size: 1.8rem;
+      color: var(--text-color);
+      cursor: pointer;
+      z-index: 1001;
+    }
+
+    /* ===============================================
+       HERO SECTION
+       =============================================== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 80px;
+    }
+
+    .hero-content {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .hero .content {
+      flex: 1;
+      min-width: 300px;
+      animation: fadeIn 1s ease;
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      font-weight: bold;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero h2 {
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+      text-align: left;
+    }
+
+    .hero h2::after {
+      display: none;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      margin-bottom: 1.5rem;
+      color: var(--text-muted);
+    }
+
+    .profile-pic {
+      flex: 1;
+      text-align: center;
+      position: relative;
+      animation: none;
+    }
+
+    .profile-pic img {
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      border: 5px solid var(--primary-color);
+      object-fit: cover;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .socials {
+      margin-top: 2rem;
+      display: flex;
+      gap: 1rem;
+    }
+
+    .socials a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 50px;
+      height: 50px;
+      background: var(--card-bg);
+      border-radius: 50%;
+      font-size: 1.5rem;
+      color: var(--primary-color);
+      transition: var(--transition);
+      text-decoration: none;
+    }
+
+    .socials a:hover {
+      background: var(--primary-color);
+      color: #000;
+      transform: translateY(-5px);
+    }
+
+    /* ===============================================
+       ABOUT SECTION
+       =============================================== */
+    .about {
+      background-color: rgba(0, 0, 0, 0.1);
+    }
+
+    .about-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 3rem;
+    }
+
+    .about-text {
+      flex: 1;
+      min-width: 280px;
+    }
+
+    .about-text p {
+      font-size: 1.1rem;
+      margin-bottom: 1.5rem;
+      color: var(--text-muted);
+    }
+
+    .about-img {
+      flex-shrink: 0;
+      text-align: center;
+    }
+
+    .about-img img {
+      width: 280px;
+      height: 280px;
+      border-radius: 20px;
+      object-fit: cover;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+      transition: var(--transition);
+    }
+
+    .about-img img:hover {
+      transform: scale(1.05);
+    }
+
+    /* ===============================================
+       PROJECTS SECTION
+       =============================================== */
+    .projects {
+      background-color: var(--bg-color);
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .project-card {
+      background-color: var(--card-bg);
+      border-radius: 15px;
+      padding: 2rem;
+      transition: var(--transition);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .project-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .project-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      color: var(--primary-color);
+    }
+
+    .project-card p {
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .project-card ul {
+      list-style: none;
+      margin-top: 1rem;
+    }
+
+    .project-card li {
+      margin-bottom: 0.8rem;
+      padding-left: 1.5rem;
+      position: relative;
+    }
+
+    .project-card li::before {
+      content: '✔️';
+      position: absolute;
+      left: 0;
+      color: var(--primary-color);
+    }
+
+    /* ===============================================
+       EDUCATION SECTION
+       =============================================== */
+    .education {
+      background-color: rgba(0, 0, 0, 0.1);
+    }
+
+    .education-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .education-card {
+      background-color: var(--card-bg);
+      border-radius: 15px;
+      padding: 2rem;
+      transition: var(--transition);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .education-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .education-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      color: var(--primary-color);
+    }
+
+    .education-card p {
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    /* ===============================================
+       SKILLS SECTION
+       =============================================== */
+    .skills {
+      background-color: var(--bg-color);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+
+    .skill-category {
+      background-color: var(--card-bg);
+      border-radius: 15px;
+      padding: 2rem;
+      transition: var(--transition);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .skill-category:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .skill-category h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+      color: var(--primary-color);
+    }
+
+    .skill-list {
+      list-style: none;
+    }
+
+    .skill-list li {
+      margin-bottom: 0.8rem;
+      padding-left: 1.5rem;
+      position: relative;
+      color: var(--text-muted);
+    }
+
+    .skill-list li::before {
+      content: '▹';
+      position: absolute;
+      left: 0;
+      color: var(--primary-color);
+    }
+
+    /* ===============================================
+       ACHIEVEMENTS SECTION
+       =============================================== */
+    .achievements {
+      background-color: rgba(0, 0, 0, 0.1);
+    }
+
+    .achievement-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .achievement-card {
+      background-color: var(--card-bg);
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      transition: var(--transition);
+    }
+
+    .achievement-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .achievement-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      color: var(--primary-color);
+    }
+
+    .achievement-card p {
+      color: var(--text-muted);
+    }
+
+    /* ===============================================
+       CERTIFICATIONS SECTION
+       =============================================== */
+    .certifications {
+      background-color: var(--bg-color);
+      
+    }
+
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .cert-card {
+      background-color: var(--card-bg);
+      border-radius: 15px;
+      padding: 2rem;
+      transition: var(--transition);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .cert-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .cert-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      color: var(--primary-color);
+    }
+
+    .cert-card ul {
+      list-style: none;
+      
+    }
+
+    .cert-card li {
+      margin-bottom: 0.8rem;
+      padding-left: 1.5rem;
+      position: relative;
+      color: var(--text-muted);
+    }
+
+    .cert-card li::before {
+      content: '📜';
+      position: absolute;
+      left: 0;
+    }
+
+    /* ===============================================
+       CONTACT SECTION
+       =============================================== */
+    .contact {
+      background-color: var(--bg-color);
+    }
+
+    .contact-intro {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 3rem;
+      color: var(--text-muted);
+    }
+
+    form {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      font-weight: bold;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    .form-group input, 
+    .form-group textarea {
+      width: 100%;
+      padding: 1rem;
+      border: 1px solid #444;
+      border-radius: 8px;
+      background-color: var(--card-bg);
+      color: white;
+      font-family: inherit;
+      transition: var(--transition);
+    }
+
+    .form-group input:focus, 
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(58, 160, 255, 0.2);
+    }
+
+    .form-group textarea {
+      height: 150px;
+      resize: vertical;
+    }
+
+    .contact .btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      font-size: 1.1rem;
+      padding: 1rem;
+    }
+
+    .contact-details {
+      text-align: center;
+      margin-top: 3rem;
+    }
+
+    .contact-details p {
+      margin: 1rem 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .contact-details a {
+      color: var(--primary-color);
+      text-decoration: none;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .contact-details a:hover {
+      color: var(--hover-color);
+    }
+
+    /* ===============================================
+       FOOTER
+       =============================================== */
+    footer {
+      background-color: #15161a;
+      padding: 2rem 0;
+      text-align: center;
+      border-top: 1px solid #2c2c2c;
+    }
+
+    /* ===============================================
+       ANIMATIONS
+       =============================================== */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-20px);
+      }
+      100% {
+        transform: translateY(0px);
+      }
+    }
+
+    /* ===============================================
+       RESPONSIVE DESIGN
+       =============================================== */
+    @media (max-width: 768px) {
+      /* Navigation */
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        background-color: var(--bg-color);
+        padding: 80px 2rem 2rem;
+        z-index: 999;
+        gap: 1.5rem;
+      }
+
+      .nav-links li a {
+        font-size: 1.2rem;
+        padding: 1rem;
+        display: block;
+        text-align: center;
+      }
+
+      .navbar-toggle {
+        display: block;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      /* Hero Section */
+      .hero-content {
+        flex-direction: column-reverse;
+        text-align: center;
+        gap: 3rem;
+      }
+
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+
+      .hero h2 {
+        font-size: 1.5rem;
+        text-align: center;
+      }
+
+      .profile-pic img {
+        width: 250px;
+        height: 250px;
+      }
+
+      .socials {
+        justify-content: center;
+      }
+
+      /* About Section */
+      .about-content {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      /* Projects */
+      .project-grid {
+        grid-template-columns: 1fr;
+      }
+
+      /* Education */
+      .education-grid {
+        grid-template-columns: 1fr;
+      }
+
+      /* Skills */
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+
+      /* Achievements */
+      .achievement-grid {
+        grid-template-columns: 1fr;
+      }
+
+      /* Certifications */
+      .cert-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      h1 {
+        font-size: 2.2rem;
+      }
+
+      h2 {
+        font-size: 1.8rem;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .profile-pic img {
+        width: 200px;
+        height: 200px;
+      }
+
+      .about-img img {
+        width: 200px;
+        height: 200px;
+      }
+    }
+
+    /* Fix for anchor links appearance */
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+    
+    .achievement-card h3 a,
+    .cert-card li a {
+      color: var(--text-color);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+    
+    .achievement-card h3 a:hover,
+    .cert-card li a:hover {
+      color: var(--primary-color);
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <header>
+    <nav class="navbar">
+      <div class="logo">Dhineshkumar</div>
+      <ul class="nav-links">
+        <li><a href="#">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#achievements">Achievements</a></li>
+        <li><a href="#certifications">Certifications</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="navbar-toggle">
+        <i class="fas fa-bars"></i>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="content">
+          <h1>Dhineshkumar S</h1>
+          <h2>I'm a <span class="highlight">Software Developer</span></h2>
+          <p>
+            Passionate Software Developer student skilled in technical innovation, creative problem-solving, and front end web development. Experienced in delivering impactful projects and designs, with strong teamwork and communication skills.
+          </p>
+          <a href="it resume.pdf" class="btn" download>Download Resume</a>
+          <div class="socials">
+            <a href="http://linkedin.com/in/dk2901/" target="_blank"><i class="fab fa-linkedin"></i></a>
+            <a href="https://github.com/yourusername" target="_blank"><i class="fab fa-github"></i></a>
+            <a href="mailto:srdhineshkumar12@gmail.com"><i class="fas fa-envelope"></i></a>
+            <a href="tel:+91 8610040401"><i class="fas fa-phone"></i></a>
+          </div>
+        </div>
+        <div class="profile-pic">
+          <!-- Fixed profile image - removed placeholder div -->
+          <img src="professional_photo.jpg" alt="Dhineshkumar">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="about">
+    <div class="container">
+      <h2>About Me</h2>
+      <div class="about-content">
+        <div class="about-text">
+          <p>
+            Hello! I'm <strong>Dhineshkumar S</strong>, a passionate Software Developer student with expertise in front-end web development and technical innovation. I enjoy turning complex problems into simple, beautiful, and intuitive solutions.
+          </p>
+          <p>
+            With hands-on experience in HTML, CSS and JavaScript. I strive to build fast, responsive, and user-friendly web applications. I'm also a strong communicator and a lifelong learner constantly exploring new tools and techniques.
+          </p>
+          <p>
+            My objective is to leverage my technical skills and creative problem-solving abilities to contribute to impactful projects and designs while continuously growing as a developer.
+          </p>
+        </div>
+        <div class="about-img">
+          <!-- Fixed about image - removed placeholder div -->
+          <img src="1000033017.jpg" alt="Dhineshkumar">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education Section -->
+  <section id="education" class="education">
+    <div class="container">
+      <h2>Education</h2>
+      <div class="education-grid">
+        <div class="education-card">
+          <h3>Bachelor of Engineering (Mechanical Engineering)</h3>
+          <p><strong>M. Kumarasamy College of Engineering</strong></p>
+          <p>2022 – present</p>
+          <p>CGPA: 8.120</p>
+        </div>
+        <div class="education-card">
+          <h3>Higher Secondary School</h3>
+          <p><strong>Cheran Matric Higher Secondary School</strong></p>
+          <p>2021-2022</p>
+          <p>Percentage: 84.16%</p>
+        </div>
+        <div class="education-card">
+          <h3>Secondary School Leaving Certificate</h3>
+          <p><strong>Cheran Matriculation Higher Secondary School</strong></p>
+          <p>2019-2020</p>
+          <p>Percentage: 79.6%</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="projects">
+    <div class="container">
+      <h2>Projects</h2>
+      <div class="project-grid">
+        <div class="project-card">
+          <h3>Automatic Sewage Cleaning</h3>
+          <p>
+            Designed and developed an automatic sewage cleaning system aimed at reducing manual labor and health hazards.
+          </p>
+          <ul>
+            <li>Designed the model using SolidWorks and fabricated the frame with cost-effective materials</li>
+            <li>Reduced manual intervention by up to 80% and enhanced safety for sanitation workers</li>
+          </ul>
+        </div>
+        <div class="project-card">
+          <h3>Canteen Management System</h3>
+          <p>
+            Created a full-stack web application to manage canteen operations including order handling, billing, and inventory tracking.
+          </p>
+          <ul>
+            <li>Developed the front-end using HTML, CSS and JavaScript</li>
+            <li>Improved operational efficiency by automating processes and enabling real-time data updates</li>
+          </ul>
+        </div>
+        <div class="project-card">
+          <h3>Currency Converter Application</h3>
+          <p>
+            Built a web-based currency converter supporting real-time exchange rates using API integration.
+          </p>
+          <ul>
+            <li>Designed a responsive and intuitive user interface for quick and accurate conversions</li>
+            <li>Gained hands-on experience with API handling and asynchronous fetch data</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="skills">
+    <div class="container">
+      <h2>Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-category">
+          <h3>Software Known</h3>
+          <ul class="skill-list">
+            <li>Java</li>
+            <li>Python</li>
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+            <li>MySQL</li>
+          </ul>
+        </div>
+        <div class="skill-category">
+          <h3>Soft Skills</h3>
+          <ul class="skill-list">
+            <li>Leadership</li>
+            <li>Time Management</li>
+            <li>Problem Solving</li>
+          </ul>
+        </div>
+        <div class="skill-category">
+          <h3>Tools & Platforms</h3>
+          <ul class="skill-list">
+            <li>MS Office</li>
+            <li>Microsoft PowerPoint</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Achievements Section -->
+  <section id="achievements" class="achievements">
+    <div class="container">
+      <h2>Achievements</h2>
+      <div class="achievement-grid">
+        <div class="achievement-card">
+          <h3><a href="Student.jpg">Student of the Month</a></h3>
+          <p>M. Kumarasamy College of Engineering - 2025</p>
+        </div>
+        <div class="achievement-card">
+          <h3><a href="Ideathon.jpg">2nd Prize - Ideathon</a></h3>
+          <p>M. Kumarasamy College of Engineering - 2024</p>
+        </div>
+        <div class="achievement-card">
+          <h3><a href="Tecconz.jpg">2nd Prize - Tecconz</a></h3>
+          <p>M. Kumarasamy College of Engineering - 2024</p>
+        </div>
+        <div class="achievement-card">
+          <h3><a href="Senguthur.jpg">2nd Prize - Paper Presentation</a></h3>
+          <p>Senguthur Engineering College - 2023</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Certifications Section -->
+  <section id="certifications" class="certifications">
+    <div class="container">
+      <h2>Certifications</h2>
+      <div class="cert-grid">
+        <div class="cert-card">
+          <h3>SimpleLearn</h3>
+          <ul>
+            <li>JavaScript Learning</li>
+          </ul>
+        </div>
+        <div class="cert-card">
+          <h3>NPTEL</h3>
+          <ul>
+            <li><a href="Air.jpg">Air Pollution and Control</a></li>
+            <li><a href="Joining.jpg">Joining Technologies for Metals</a></li>
+            <li><a href="Product.pdf">Product Design and Manufacturing</a></li>
+          </ul>
+        </div>
+        <div class="cert-card">
+          <h3>Hackerrank</h3>
+          <ul>
+            <li>Basic React Certificate</li>
+            <li>JavaScript Intermediate level Certificate</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact">
+    <div class="container">
+      <h2>Contact Me</h2>
+      <p class="contact-intro">
+        I'd love to hear from you! Whether you have a question, a project idea, or just want to connect—feel free to reach out.
+      </p>
+      <form id="contact-form" method="POST">
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+        </div>
+        <div class="form-group">
+          <label for="message">Your Message</label>
+          <textarea id="message" name="message" rows="5" placeholder="Type your message here..." required></textarea>
+        </div>
+        <button type="submit" class="btn">Send Message</button>
+      </form>
+      <div class="contact-details">
+        <p><i class="fas fa-envelope"></i> srdhineshkumar12@gmail.com</p>
+        <p><i class="fas fa-phone"></i> +91 8610040401</p>
+        <p><i class="fas fa-map-marker-alt"></i> Karur, Tamil Nadu</p>
+        <p>
+          <a href="http://linkedin.com/in/dk2901/" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 Dhineshkumar S. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Toggle mobile navigation
+    document.addEventListener('DOMContentLoaded', function() {
+      const navbarToggle = document.querySelector('.navbar-toggle');
+      const navLinks = document.querySelector('.nav-links');
+      
+      navbarToggle.addEventListener('click', function() {
+        navLinks.classList.toggle('active');
+      });
+      
+      // Close mobile nav when clicking on a link
+      const navItems = document.querySelectorAll('.nav-links a');
+      navItems.forEach(item => {
+        item.addEventListener('click', function() {
+          navLinks.classList.remove('active');
+        });
+      });
+      
+      // Contact form submission handling
+      const contactForm = document.getElementById('contact-form');
+      if (contactForm) {
+        contactForm.addEventListener('submit', function(e) {
+          e.preventDefault();
+          
+          // Get form values
+          const name = document.getElementById('name').value;
+          const email = document.getElementById('email').value;
+          const message = document.getElementById('message').value;
+          
+          // Simple validation
+          if (name && email && message) {
+            // Send email using EmailJS
+            emailjs.send("service_your_service_id", "template_your_template_id", {
+              from_name: name,
+              from_email: email,
+              message: message,
+              to_email: "srdhineshkumar12@gmail.com"
+            })
+            .then(function(response) {
+              alert('Thank you for your message! I will get back to you soon.');
+              contactForm.reset();
+            }, function(error) {
+              // If EmailJS fails, use mailto as fallback
+              const subject = "Portfolio Contact from " + name;
+              const body = "Name: " + name + "%0D%0AEmail: " + email + "%0D%0AMessage: " + message;
+              window.location.href = "mailto:srdhineshkumar12@gmail.com?subject=" + subject + "&body=" + body;
+              alert('Thank you for your message! Your email client should open. If not, please email me directly at srdhineshkumar12@gmail.com');
+              contactForm.reset();
+            });
+          } else {
+            alert('Please fill in all fields.');
+          }
+        });
+      }
+    });
+  </script>
+  
+  <!-- EmailJS SDK -->
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+  <script type="text/javascript">
+    // Initialize EmailJS with your public key
+    (function() {
+      emailjs.init("YOUR_PUBLIC_KEY"); // Replace with your actual EmailJS public key
+    })();
+  </script>
+</body>
+</html>
